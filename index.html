@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Commerce Lab · Aswan Alhamdani</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f3f5f7;
+        color: #14283c;
+        font: 16px/1.5 system-ui;
+      }
+      header {
+        background: #10263b;
+        color: white;
+        border-top: 5px solid #d4af79;
+      }
+      .wrap {
+        max-width: 1080px;
+        padding: 24px;
+        margin: auto;
+      }
+      .top,
+      .bar,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      a {
+        color: inherit;
+      }
+      header a {
+        color: #efcf9f;
+      }
+      b,
+      small,
+      th {
+        font: bold 12px/1.6 monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      h1 {
+        font: normal clamp(36px, 6vw, 64px)/1.1 Georgia;
+        margin: 30px 0 10px;
+      }
+      header p {
+        color: #c6d5e2;
+        margin: 0 0 10px;
+      }
+      nav {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+      nav a,
+      button {
+        border: 1px solid #cdd6df;
+        border-radius: 7px;
+        background: white;
+        color: inherit;
+        font: 600 14px system-ui;
+        padding: 12px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      nav a {
+        flex: auto;
+        text-align: center;
+      }
+      nav a[aria-current],
+      button.primary {
+        background: #143450;
+        color: white;
+      }
+      nav a:hover,
+      button:hover {
+        border-color: #04796d;
+        box-shadow: 0 0 0 1px #04796d;
+      }
+      article {
+        background: white;
+        padding: clamp(16px, 4vw, 36px);
+        border: 1px solid #dae2ea;
+        border-radius: 14px;
+      }
+      h2 {
+        margin: 8px 0;
+        font-size: clamp(24px, 4vw, 34px);
+        letter-spacing: -0.04em;
+        line-height: 1.15;
+      }
+      p {
+        color: #455d70;
+        margin: 8px 0 20px;
+      }
+      small {
+        color: #086b60;
+      }
+      label {
+        display: grid;
+        gap: 6px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      select,
+      textarea {
+        background: white;
+        padding: 10px;
+        font: inherit;
+        color: inherit;
+        border: 1px solid #afbdca;
+        border-radius: 6px;
+        min-width: 0;
+      }
+      textarea {
+        font: 14px/1.45 monospace;
+        width: 100%;
+        height: 190px;
+        resize: vertical;
+      }
+      .fields,
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 12px;
+        margin: 18px 0;
+      }
+      .stats div {
+        padding: 14px;
+        background: #eef4f6;
+        border-radius: 8px;
+      }
+      strong {
+        display: block;
+        font-size: 26px;
+      }
+      table {
+        width: 100%;
+        text-align: left;
+        border-collapse: collapse;
+        margin-top: 18px;
+        font-size: 15px;
+        overflow-wrap: anywhere;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #e1e7ed;
+        padding: 12px 8px;
+      }
+      th,
+      footer {
+        color: #526779;
+      }
+      span {
+        display: inline-block;
+        background: #fff1da;
+        color: #784700;
+        padding: 3px 8px;
+        border-radius: 5px;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .good {
+        background: #dff6ec;
+        color: #095940;
+      }
+      .bad {
+        background: #ffe9e4;
+        color: #8e2e24;
+      }
+      footer {
+        padding: 20px 0;
+        font-size: 14px;
+      }
+      output {
+        display: block;
+        margin-top: 16px;
+      }
+      button {
+        margin: 4px 4px 4px 0;
+      }
+      @media (max-width: 620px) {
+        .wrap {
+          padding: 14px;
+        }
+        td,
+        th {
+          padding: 9px 3px;
+          font-size: 13px;
+        }
+        span {
+          font-size: 12px;
+          padding: 3px;
+        }
+        nav a {
+          padding: 10px 6px;
+        }
+        td:first-child {
+          width: 32%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="top">
+          <b>Aswan Alhamdani / Portfolio</b
+          ><a href="https://aswanalhamdani.com/">Personal site</a>
+        </div>
+        <h1>Commerce Lab</h1>
+        <p>
+          Five interactive experiments in ecommerce operations. Fictional data,
+          running entirely in your browser.
+        </p>
+      </div>
+    </header>
+    <main class="wrap">
+      <nav aria-label="Projects"></nav>
+      <article id="app"></article>
+      <footer>
+        Local simulation · No live orders or inventory changes
+        <a href="https://github.com/aswanalhamdani">GitHub</a>
+      </footer>
+    </main>
+    <script src="engine.js"></script>
+    <script src="ui.js"></script>
+  </body>
+</html>
