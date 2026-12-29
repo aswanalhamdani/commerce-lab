@@ -20,6 +20,8 @@ Five interactive, dependency-free browser experiments that demonstrate practical
 | **Shopify compatibility checker** | Availability alone does not establish fitment. | Shares compatibility rules and evaluates availability separately; blocks add action when sold out, unknown or incompatible. |
 | **Automation dashboard** | Invalid jobs and repeated execution can cause operations errors. | Deterministic queued/retry/done/review transitions; bounded retries and preservation of terminal state. |
 
+For a closer look at the retry problem, see [how to recover an order after a lost acknowledgment](https://aswanalhamdani.com/notes/integration). The example explains when a second submission could create a duplicate shipment.
+
 ## Architecture
 
 ```mermaid
