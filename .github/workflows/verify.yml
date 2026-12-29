@@ -1,0 +1,44 @@
+name: Commerce Lab engineering checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22', '24']
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Validate JavaScript syntax
+        run: node --check engine.js && node --check ui.js
+      - name: Run contract checks with coverage
+        shell: bash
+        run: |
+          node --version > test-results.txt
+          node --test --experimental-test-coverage --test-coverage-include=engine.js --test-coverage-lines=95 --test-coverage-branches=90 --test-coverage-functions=95 test.js 2>&1 | tee -a test-results.txt
+      - name: Publish test summary
+        if: always()
+        shell: bash
+        run: |
+          if test -f test-results.txt; then
+            {
+              echo '### Commerce Lab test evidence'
+              echo '~~~text'
+              tail -n 22 test-results.txt
+              echo '~~~'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: commerce-lab-node-${{ matrix.node }}-test-results
+          path: test-results.txt
+          if-no-files-found: ignore
