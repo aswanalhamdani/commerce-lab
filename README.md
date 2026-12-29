@@ -1,28 +1,83 @@
-# Commerce Lab
-**Aswan Alhamdani** · [Portfolio](https://aswanalhamdani.com/) · [Shift Parts storefront project](https://github.com/aswanalhamdani/shift-parts)
+# Commerce Lab — Ecommerce engineering experiments
 
-What happens when a warehouse sends yesterday’s count, or a customer selects a truck without specifying its cab? These five small applications make those decisions visible.
+**Aswan Alhamdani · Ecommerce Technology & Engineering Leadership**
 
-**Run locally** — Download the ZIP from GitHub's Code menu, extract it, then open `index.html`. No installation, accounts or API keys required. Switch projects with the navigation bar. Switching resets the demo.
+[Professional portfolio](https://aswanalhamdani.com/) · [Shift Parts transaction architecture](https://github.com/aswanalhamdani/shift-parts) · [Engineering checks](https://github.com/aswanalhamdani/commerce-lab/actions)
 
-![Commerce Lab preview](preview.png)
+Five interactive, dependency-free browser experiments that demonstrate practical commerce engineering controls. Each focuses on a failure mode encountered when catalog data, vehicle eligibility, platform availability, warehouse state or job execution is incomplete.
 
-## Five experiments to try
+**Independent portfolio demonstrations only.** All products, vehicles, events and jobs are fictional. The application makes no requests to a merchant, Shopify, an ERP or an employer system. All state is local to the page.
 
-| Project | Try this | Expected result |
+![Commerce Lab vehicle compatibility preview](preview.png)
+
+## Review the five experiments
+
+| Experiment | Business problem | Demonstrated behavior |
 | --- | --- | --- |
-| Vehicle fitment engine | On the default Atlas, select Crew, then Regular. | The rail goes from unknown to confirmed to incompatible. Explicit universal items stay available. |
-| ERP inventory synchronization | Click Receive east, Sell east, Late east, then Sell east again. | Three units stay available. The older update and duplicate cannot inflate stock. |
-| Ecommerce product validator | Remove the final duplicate, correct the negative price and remove the unmapped filter from the sample. Validate again. | All four remaining rows pass. Both rows of any duplicate pair are flagged. |
-| Shopify compatibility checker | Choose the cab rail, select Crew, then switch availability to Sold out. | The fit stays confirmed while the cart action disappears. |
-| Ecommerce automation dashboard | Run three batches. | Three complete, one missing SKU goes directly to review and one timeout exhausts its retries. Completed work never runs twice. |
+| **Vehicle fitment engine** | Incomplete application data can incorrectly imply compatibility. | Inclusive year ranges, known mismatches, missing year/engine/cab stays unknown, explicit universal handling. |
+| **ERP inventory sync** | Late snapshots and duplicates can inflate stock. | Per-location versions, stale/conflicting event rejection, replay suppression, reserved-stock clamp. |
+| **Product data validator** | Invalid or ambiguous data can pass into a storefront. | Normalized SKU identity; every duplicate row flagged; price, stock and explicit fitment-scope validation. |
+| **Shopify compatibility checker** | Availability alone does not establish fitment. | Shares compatibility rules and evaluates availability separately; blocks add action when sold out, unknown or incompatible. |
+| **Automation dashboard** | Invalid jobs and repeated execution can cause operations errors. | Deterministic queued/retry/done/review transitions; bounded retries and preservation of terminal state. |
 
-## Design decisions
+## Architecture
 
-- [Rules and sample data](engine.js) are independent of the DOM. The compatibility checker reuses the vehicle engine so the catalog and product page agree.
-- [Browser interface](ui.js) keeps the state of each experiment in memory. The validator accepts a JSON array with sku, title, price, stock and scope. Stock is an integer and SKU matching ignores case and surrounding spaces.
-- [Automated checks](test.js) run with `node --test test.js` on Node.js 20 or newer. Tests cover year boundaries, incomplete configurations, warehouse ordering, duplicate identities, availability and worker termination.
+```mermaid
+flowchart LR
+    User["Browser interaction"] --> UI["ui.js<br/>route + render + state"]
+    UI --> Fit["fit()"]
+    UI --> Inv["inventory()"]
+    UI --> Audit["audit()"]
+    UI --> Check["compatibility()"]
+    UI --> Jobs["advance()"]
+    Check --> Fit
+    Fit --> Fixtures["Fictional vehicle / SKU rules"]
+    Audit --> Fixtures
+    Fit --> UI
+    Inv --> UI
+    Audit --> UI
+    Check --> UI
+    Jobs --> UI
+```
 
-## Scope
+The rules in [engine.js](engine.js) do not read the DOM or connect to external systems; [ui.js](ui.js) supplies in-memory state and renders decisions. Switching experiments resets the scenario. The [architecture guide](docs/architecture.md) explains the control flows, invariants and production boundaries.
 
-Fictional products, rules, vehicles and events throughout. No manufacturer fitment advice or employer data. The Shopify example models sku and availableForSale with a local cart counter. It does not call Shopify. The warehouse demo assumes absolute counts for one SKU with independent versions per location and a fixed buffer. A live system would also need durable state, atomic version checks, authenticated events, server-side checkout validation and reconciliation. Retry outcomes here are deterministic for easy replay.
+## Run locally in under one minute
+
+Download or clone the repository. Open `index.html` directly or serve it:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open http://127.0.0.1:8000/. No npm install, account, API key or live connection is needed.
+
+| Try this | Expected result in the sample |
+| --- | --- |
+| Fitment: on the default Atlas, choose Crew, then Regular. | Cab rail goes from unknown to confirmed to incompatible. |
+| Inventory: Receive east, Sell east, Late east, then Sell east again. | Three units remain available; late/replayed messages cannot inflate stock. |
+| Catalog: Remove the final duplicate, correct the negative price and remove the unmapped filter. Validate. | All four remaining rows pass. |
+| Shopify: Choose cab rail, select Crew, then mark availability Sold out. | Confirmed fit remains; purchase action becomes Sold out. |
+| Automation: Run three batches. | Three complete; invalid record and exhausted retry go to review. |
+
+## Verification and operating evidence
+
+Run with Node.js 22 or 24 (the original code also supports Node 20; the proposed CI targets Node 22 and 24):
+
+```sh
+node --check engine.js
+node --check ui.js
+node --test --experimental-test-coverage --test-coverage-include=engine.js test.js
+```
+
+- [Test suite](test.js): rule boundaries, data integrity, independent revisions, availability and terminal-job transitions.
+- [CI workflow](.github/workflows/verify.yml): syntax checks, unit suite and coverage gate; produces test logs and a job summary.
+- [Verification report](docs/verification.md): fresh local evidence, exact scope and test limitations.
+
+Coverage concerns the rule module only; browser UI is not covered by these unit tests. The simulation is not a live Shopify integration or production reliability certification.
+
+## Production boundary
+
+A real implementation requires manufacturer-verified fitment, transactional stock reservation, durable versioned state, authenticated events, server-side validation, persistent idempotency keys, backoff, operational monitoring and reconciliation.
+
+**See also:** [Shift Parts](https://github.com/aswanalhamdani/shift-parts) for order-to-ERP controls and a more complete transaction simulation.
