@@ -2,6 +2,8 @@
 
 Original project by Aswan Alhamdani — [AswanAlhamdani.com](https://aswanalhamdani.com/) · [ORCID iD](https://orcid.org/0009-0004-0637-9135)
 
+[![DOI 10.5281/zenodo.25810259](https://zenodo.org/badge/DOI/10.5281/zenodo.25810259.svg)](https://doi.org/10.5281/zenodo.25810259)
+
 **Aswan Alhamdani · Ecommerce Technology & Engineering Leadership**
 
 [Professional portfolio](https://aswanalhamdani.com/) · [Shift Parts transaction architecture](https://github.com/aswanalhamdani/shift-parts) · [Engineering checks](https://github.com/aswanalhamdani/commerce-lab/actions)
