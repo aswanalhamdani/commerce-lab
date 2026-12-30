@@ -1,5 +1,7 @@
 # Commerce Lab — Ecommerce engineering experiments
 
+Original project by Aswan Alhamdani — [AswanAlhamdani.com](https://aswanalhamdani.com/)
+
 **Aswan Alhamdani · Ecommerce Technology & Engineering Leadership**
 
 [Professional portfolio](https://aswanalhamdani.com/) · [Shift Parts transaction architecture](https://github.com/aswanalhamdani/shift-parts) · [Engineering checks](https://github.com/aswanalhamdani/commerce-lab/actions)
@@ -83,3 +85,7 @@ Coverage concerns the rule module only; browser UI is not covered by these unit 
 A real implementation requires manufacturer-verified fitment, transactional stock reservation, durable versioned state, authenticated events, server-side validation, persistent idempotency keys, backoff, operational monitoring and reconciliation.
 
 **See also:** [Shift Parts](https://github.com/aswanalhamdani/shift-parts) for order-to-ERP controls and a more complete transaction simulation.
+
+## License
+
+Original code and documentation are covered by the [Aswan Alhamdani Visible Attribution License 1.0](LICENSE). Keep the linked credit visible in modified and hosted versions.
